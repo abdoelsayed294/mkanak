@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mkanak/core/routing/routes.dart';
+import 'package:mkanak/features/filter/presentation/screens/filter_screen.dart';
 import 'package:mkanak/features/home/presentation/screens/home_screen.dart';
 import 'package:mkanak/features/auth/presentation/screens/create_new_password_screen.dart';
 import 'package:mkanak/features/auth/presentation/screens/forget_password_screen.dart';
@@ -14,6 +15,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => OnboardingScreen());
       case Routes.homeScreen:
         return MaterialPageRoute(builder: (context) => HomeScreen());
+      case Routes.filterScreen:
+        return MaterialPageRoute(builder: (context) => FilterScreen());  
       case Routes.signInScreen:
         return MaterialPageRoute(builder: (context) => const SignInScreen());
       case Routes.signUpScreen:

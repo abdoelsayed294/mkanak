@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mkanak/core/models/service_category_model.dart';
 import 'package:mkanak/core/theming/app_color.dart';
 import 'package:mkanak/core/theming/app_style.dart';
-import 'package:mkanak/features/home/data/models/service_category_model.dart';
 
 class CategoryItem extends StatelessWidget {
   final bool isSelected;
