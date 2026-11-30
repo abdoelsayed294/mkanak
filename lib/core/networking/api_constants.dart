@@ -2,10 +2,10 @@ class ApiConstants {
   ApiConstants._();
 
   
-  static const String baseUrl = '';
+  static const String baseUrl = String.fromEnvironment('BASE_URL');
 
   // Endpoints
-  // static const String login = 'api/v1/auth/login';
+   static const String register = 'api/register/';
 }
 
 class ApiErrors {

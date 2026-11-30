@@ -1,14 +1,16 @@
 
 import 'package:dio/dio.dart';
 import 'package:mkanak/core/networking/api_constants.dart';
+import 'package:mkanak/features/auth/data/models/sign_up_request_dto.dart';
+import 'package:mkanak/features/auth/data/models/sign_up_response_dto.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'api_service.g.dart';
 
-@RestApi(baseUrl: ApiConstants.baseUrl)
+@RestApi()
 abstract class ApiService {
   factory ApiService(Dio dio, {String? baseUrl}) = _ApiService;
 
-  // @POST(ApiConstants.login)
-  // Future<LoginResponseDto> login(@Body() LoginRequestDto body);
+   @POST(ApiConstants.register)
+   Future<SignUpResponseDto> signUp(@Body() SignUpRequestDto body);
 }

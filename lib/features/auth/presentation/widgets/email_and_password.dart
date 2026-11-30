@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mkanak/core/helpers/extentions.dart';
 import 'package:mkanak/core/helpers/spacing.dart';
 import 'package:mkanak/core/helpers/validators.dart';
+import 'package:mkanak/core/routing/routes.dart';
 import 'package:mkanak/core/theming/app_style.dart';
 import 'package:mkanak/core/widgets/custom_text_form_field.dart';
 
@@ -46,7 +48,9 @@ class EmailAndPassword extends StatelessWidget {
           Align(
             alignment: Alignment.centerRight,
             child: InkWell(
-              onTap: () {},
+              onTap: () {
+                context.pushNamed(Routes.forgetPasswordScreen);
+              },
               child: Text(
                 'Forgot Password?',
                 style: TextStyles.font14PrimarySemiBold(context),

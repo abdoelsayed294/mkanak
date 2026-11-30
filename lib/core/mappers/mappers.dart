@@ -1,5 +1,27 @@
-// DTO -> Entity mappers go here, e.g.:
-//
-// extension UserDtoMapper on UserDto {
-//   User toEntity() => User(id: id, name: name);
-// }
+
+
+
+import 'package:mkanak/features/auth/data/models/sign_up_request_dto.dart';
+import 'package:mkanak/features/auth/data/models/sign_up_response_dto.dart';
+import 'package:mkanak/features/auth/domain/entities/sign_up_request_entity.dart';
+import 'package:mkanak/features/auth/domain/entities/sign_up_response_entity.dart';
+
+extension SignUpResponseDtoMapper on SignUpResponseDto {
+  SignUpResponseEntity toEntity() => SignUpResponseEntity(message: message ?? '');
+}
+
+extension SignUpRequestEntityMapper on SignUpRequestEntity {
+  SignUpRequestDto toDto() => SignUpRequestDto(
+        username: username,
+        email: email,
+        password: password,
+      );
+ 
+}
+extension SignUpRequestDtoMapper on SignUpRequestDto {
+  SignUpRequestEntity toEntity() => SignUpRequestEntity(
+        username: username,
+        email: email,
+        password: password,
+      );
+}
