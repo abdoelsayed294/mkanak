@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mkanak/core/helpers/extentions.dart';
+import 'package:mkanak/core/routing/routes.dart';
 import 'package:mkanak/core/theming/app_style.dart';
 
 class DonotHaveAccountText extends StatelessWidget {
@@ -7,20 +9,22 @@ class DonotHaveAccountText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {},
+      onTap: () {
+        context.pushNamedAndRemoveUntil(Routes.signUpScreen);
+      },
       child: RichText(
         text: TextSpan(
           children: [
             TextSpan(
               text: 'Don\’t have an account?',
-              style: TextStyles.font12GrayRegular(context)
+              style: TextStyles.font12GrayRegular(context),
             ),
             TextSpan(
               text: 'Sign Up',
-              style: TextStyles.font12PrimaryRegular(context)
+              style: TextStyles.font12PrimaryRegular(context),
             ),
-          ]
-        )
+          ],
+        ),
       ),
     );
   }

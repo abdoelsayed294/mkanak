@@ -40,6 +40,13 @@ class AppValidators {
     }
   }
 
+  static String? validateTerms(bool? accepted) {
+    if (accepted != true) {
+      return 'You must accept the terms to continue';
+    }
+    return null;
+  }
+
   static String? validateUsername(String? val) {
     RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9,.-]+$');
 
