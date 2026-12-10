@@ -4,6 +4,7 @@ import 'dart:ui';
 class AppColors {
   AppColors._();
 
+
   static const Color stroke = Color(0xFFDBDBDB); 
   static const Color primary = Color(0xFF006948); 
   static const Color black = Color(0xFF131B2E); 
@@ -26,5 +27,6 @@ class AppColors {
   static const Color bBlue = Color(0xFFD6E3FF); 
   static const Color newColor = Color(0xFFEDECEC);
   static const Color lightLavender = Color(0xFFEAEDFF);
+  static const Color lineIcon = Color(0xFF33363F);
   static const Color brightRed = Color(0xFFFF383C);
 }
