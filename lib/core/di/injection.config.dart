@@ -47,8 +47,12 @@ import 'package:mkanak/features/verification/data/repo/verification_repo_impl.da
     as _i958;
 import 'package:mkanak/features/verification/domain/repo/verification_repo.dart'
     as _i998;
+import 'package:mkanak/features/verification/domain/use_cases/resend_otp_use_case.dart'
+    as _i885;
 import 'package:mkanak/features/verification/domain/use_cases/verification_use_case.dart'
     as _i258;
+import 'package:mkanak/features/verification/logic/resend_otp/resend_otp_cubit.dart'
+    as _i992;
 import 'package:mkanak/features/verification/logic/verification/verification_cubit.dart'
     as _i833;
 
@@ -101,11 +105,17 @@ extension GetItInjectableX on _i174.GetIt {
         authLocalDataSource: gh<_i483.AuthLocalDataSource>(),
       ),
     );
+    gh.factory<_i885.ResendOtpUseCase>(
+      () => _i885.ResendOtpUseCase(gh<_i998.VerificationRepo>()),
+    );
     gh.factory<_i258.VerificationUseCase>(
       () => _i258.VerificationUseCase(gh<_i998.VerificationRepo>()),
     );
     gh.factory<_i149.SignUpRepo>(
       () => _i990.SignUpRepoImpl(gh<_i452.SignUpRemoteDataSource>()),
+    );
+    gh.factory<_i992.ResendOtpCubit>(
+      () => _i992.ResendOtpCubit(gh<_i885.ResendOtpUseCase>()),
     );
     gh.factory<_i833.VerificationCubit>(
       () => _i833.VerificationCubit(gh<_i258.VerificationUseCase>()),

@@ -6,9 +6,12 @@ import 'package:mkanak/core/helpers/spacing.dart';
 import 'package:mkanak/core/theming/app_color.dart';
 import 'package:mkanak/core/theming/app_style.dart';
 import 'package:mkanak/core/widgets/custom_elevated_button.dart';
+import 'package:mkanak/features/verification/domain/entities/resend_otp_request_entity.dart';
 import 'package:mkanak/features/verification/domain/entities/verification_request_entity.dart';
+import 'package:mkanak/features/verification/logic/resend_otp/resend_otp_cubit.dart';
 import 'package:mkanak/features/verification/logic/verification/verification_cubit.dart';
 import 'package:mkanak/features/verification/presentation/widgets/resend_code_timer.dart';
+import 'package:mkanak/features/verification/presentation/widgets/resend_otp_bloc_listener.dart';
 import 'package:mkanak/features/verification/presentation/widgets/verification_bloc_listener.dart';
 import 'package:mkanak/features/verification/presentation/widgets/verification_code_fields.dart';
 
@@ -16,7 +19,6 @@ class VerificationScreen extends StatelessWidget {
   const VerificationScreen({super.key, required this.email});
 
   final String email;
-
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +30,7 @@ class VerificationScreen extends StatelessWidget {
           style: TextStyles.font22BlackSemiBold(context),
         ),
         leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color:AppColors.lineIcon
-            ),
+          icon: Icon(Icons.arrow_back, color: AppColors.lineIcon),
           onPressed: () {
             context.pop();
           },
@@ -52,16 +51,24 @@ class VerificationScreen extends StatelessWidget {
                 VerificationCodeFields(
                   onChanged: (code) {
                     cubit.code = code;
-                }),
+                  },
+                ),
                 verticalSpace(16.h),
-                ResendCodeTimer(onResend: () {
-
-                }),
+                ResendCodeTimer(
+                  onResend: () {
+                    context.read<ResendOtpCubit>().resendOtp(
+                      ResendOtpRequestEntity(email: email),
+                    );
+                  },
+                ),
                 verticalSpace(24.h),
-                CustomElevatedButton(text: 'Confirm', onPressed: () {
-                  validateThenVerify(context);
-                }),
-
+                CustomElevatedButton(
+                  text: 'Confirm',
+                  onPressed: () {
+                    validateThenVerify(context);
+                  },
+                ),
+                const ResendOtpBlocListener(),
                 const VerificationBlocListener(),
               ],
             ),
@@ -74,11 +81,9 @@ class VerificationScreen extends StatelessWidget {
   void validateThenVerify(BuildContext context) {
     final cubit = context.read<VerificationCubit>();
     if (cubit.code.length == 5) {
-      cubit.verifyEmail(VerificationRequestEntity(
-        email: email, 
-        code: cubit.code
-        ));
+      cubit.verifyEmail(
+        VerificationRequestEntity(email: email, code: cubit.code),
+      );
     }
   }
-  
 }

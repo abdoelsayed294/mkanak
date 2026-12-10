@@ -6,8 +6,12 @@ import 'package:mkanak/features/auth/domain/entities/sign_in_request_entity.dart
 import 'package:mkanak/features/auth/domain/entities/sign_in_response_entity.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_up_request_entity.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_up_response_entity.dart';
+import 'package:mkanak/features/verification/data/models/resend_otp_request_dto.dart';
+import 'package:mkanak/features/verification/data/models/resend_otp_response_dto.dart';
 import 'package:mkanak/features/verification/data/models/verification_request_dto.dart';
 import 'package:mkanak/features/verification/data/models/verification_response_dto.dart';
+import 'package:mkanak/features/verification/domain/entities/resend_otp_request_entity.dart';
+import 'package:mkanak/features/verification/domain/entities/resend_otp_response_entity.dart';
 import 'package:mkanak/features/verification/domain/entities/verification_request_entity.dart';
 import 'package:mkanak/features/verification/domain/entities/verification_response_entity.dart';
 
@@ -52,5 +56,17 @@ extension VerificationRequestEntityMapper on VerificationRequestEntity {
     email: email,
     code: code,
   );
+}
+
+extension ResendOtpRequestEntityMapper on ResendOtpRequestEntity {
+  ResendOtpRequestDto toDto() => ResendOtpRequestDto(
+    email: email,
+  );
+}
+
+extension ResendOtpResponseDtoMapper on ResendOtpResponseDto {
+  ResendOtpResponseEntity toEntity() => ResendOtpResponseEntity(
+    message: message
+    );
 }
 
