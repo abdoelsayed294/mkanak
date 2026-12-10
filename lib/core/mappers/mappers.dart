@@ -1,27 +1,31 @@
-
-
-
+import 'package:mkanak/features/auth/data/models/sign_in_request_dto.dart';
 import 'package:mkanak/features/auth/data/models/sign_up_request_dto.dart';
 import 'package:mkanak/features/auth/data/models/sign_up_response_dto.dart';
+import 'package:mkanak/features/auth/domain/entities/sign_in_request_entity.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_up_request_entity.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_up_response_entity.dart';
 
 extension SignUpResponseDtoMapper on SignUpResponseDto {
-  SignUpResponseEntity toEntity() => SignUpResponseEntity(message: message ?? '');
+  SignUpResponseEntity toEntity() =>
+      SignUpResponseEntity(message: message ?? '');
 }
 
 extension SignUpRequestEntityMapper on SignUpRequestEntity {
-  SignUpRequestDto toDto() => SignUpRequestDto(
-        username: username,
-        email: email,
-        password: password,
-      );
- 
+  SignUpRequestDto toDto() =>
+      SignUpRequestDto(username: username, email: email, password: password);
 }
+
 extension SignUpRequestDtoMapper on SignUpRequestDto {
-  SignUpRequestEntity toEntity() => SignUpRequestEntity(
-        username: username,
-        email: email,
-        password: password,
-      );
+  SignUpRequestEntity toEntity() =>
+      SignUpRequestEntity(username: username, email: email, password: password);
+}
+
+extension SignInRequestDtoMapper on SignInRequestDto {
+  SignInRequestEntity toEntity() =>
+      SignInRequestEntity(email: email, password: password);
+}
+
+extension SignInRequestEntityMapper on SignInRequestEntity {
+  SignInRequestDto toDto() =>
+      SignInRequestDto(email: email, password: password);
 }
