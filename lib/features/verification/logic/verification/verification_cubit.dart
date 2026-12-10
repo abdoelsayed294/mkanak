@@ -16,22 +16,8 @@ class VerificationCubit extends Cubit<VerificationState> {
   VerificationCubit(this.verificationUseCase) : super(VerificationState.initial());
 
 
-  static const int resendSeconds = 60;
-  final remainingSeconds = ValueNotifier<int>(resendSeconds);
-  Timer? _timer;
-  String code = '';
-
-  void startTimer() {
-    _timer?.cancel();
-    remainingSeconds.value = resendSeconds;
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      remainingSeconds.value--;
-      if (remainingSeconds.value <= 0) {
-        timer.cancel();
-      }
-    });
-  }
-
+ String code = '';
+ 
   Future<void> verifyEmail(VerificationRequestEntity request) async {
     emit(const VerificationState.loading());
     final result = await verificationUseCase.verifyEmail(request);
@@ -45,12 +31,4 @@ class VerificationCubit extends Cubit<VerificationState> {
     );
   }
 
-  @override
-  Future<void> close() {
-    _timer?.cancel();
-    remainingSeconds.dispose();
-    return super.close();
-  }
-
-  
 }
