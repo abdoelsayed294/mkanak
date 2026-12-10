@@ -15,11 +15,17 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:mkanak/core/networking/api_service.dart' as _i210;
 import 'package:mkanak/core/networking/dio_module.dart' as _i118;
+import 'package:mkanak/features/auth/data/data_source/remote/sign_in_remote_data_source.dart'
+    as _i1060;
+import 'package:mkanak/features/auth/data/data_source/remote/sign_in_remote_data_source_impl.dart'
+    as _i416;
 import 'package:mkanak/features/auth/data/data_source/remote/sign_up_remote_data_source.dart'
     as _i452;
 import 'package:mkanak/features/auth/data/data_source/remote/sign_up_remote_data_source_impl.dart'
     as _i652;
+import 'package:mkanak/features/auth/data/repo/sign_in_repo_impl.dart' as _i27;
 import 'package:mkanak/features/auth/data/repo/sign_up_repo_impl.dart' as _i990;
+import 'package:mkanak/features/auth/domain/repo/sign_in_repo.dart' as _i930;
 import 'package:mkanak/features/auth/domain/repo/sign_up_repo.dart' as _i149;
 import 'package:mkanak/features/auth/domain/usecases/sign_up_use_case.dart'
     as _i536;
@@ -37,8 +43,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i210.ApiService>(
       () => dioModule.apiService(gh<_i361.Dio>()),
     );
+    gh.factory<_i1060.SignInRemoteDataSource>(
+      () =>
+          _i416.SignInRemoteDataSourceImpl(apiService: gh<_i210.ApiService>()),
+    );
     gh.factory<_i452.SignUpRemoteDataSource>(
       () => _i652.SignUpRemoteDataSourceImpl(gh<_i210.ApiService>()),
+    );
+    gh.factory<_i930.SignInRepo>(
+      () => _i27.SignInRepoImpl(
+        signInRemoteDataSource: gh<_i1060.SignInRemoteDataSource>(),
+      ),
     );
     gh.factory<_i149.SignUpRepo>(
       () => _i990.SignUpRepoImpl(gh<_i452.SignUpRemoteDataSource>()),
