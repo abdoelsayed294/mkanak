@@ -20,6 +20,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/mkanak.png
   AssetGenImage get mkanak => const AssetGenImage('assets/images/mkanak.png');
 
+  /// File path: assets/images/oil.png
+  AssetGenImage get oil => const AssetGenImage('assets/images/oil.png');
+
   /// File path: assets/images/onboarding_image1.png
   AssetGenImage get onboardingImage1 =>
       const AssetGenImage('assets/images/onboarding_image1.png');
@@ -36,6 +39,7 @@ class $AssetsImagesGen {
   List<AssetGenImage> get values => [
     hessein,
     mkanak,
+    oil,
     onboardingImage1,
     onboardingImage2,
     onboardingImage3,
