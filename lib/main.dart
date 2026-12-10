@@ -8,7 +8,11 @@ import 'package:mkanak/mkanakApp.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   configureDependencies();
-  runApp( // 👈 لازم تحط DevicePreview جوه runApp
-    MkanakApp(appRouter: AppRouter()),
+  runApp(
+    // 👈 لازم تحط DevicePreview جوه runApp
+    DevicePreview(
+      enabled: !kReleaseMode,
+      builder: (context) => MkanakApp(appRouter: AppRouter()),
+    ),
   );
 }
