@@ -1,13 +1,20 @@
 import 'package:mkanak/features/auth/data/models/sign_in_request_dto.dart';
+import 'package:mkanak/features/auth/data/models/sign_in_response_dto.dart';
 import 'package:mkanak/features/auth/data/models/sign_up_request_dto.dart';
 import 'package:mkanak/features/auth/data/models/sign_up_response_dto.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_in_request_entity.dart';
+import 'package:mkanak/features/auth/domain/entities/sign_in_response_entity.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_up_request_entity.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_up_response_entity.dart';
 
 extension SignUpResponseDtoMapper on SignUpResponseDto {
   SignUpResponseEntity toEntity() =>
       SignUpResponseEntity(message: message ?? '');
+}
+
+extension SignInResponseDtoMapper on SignInResponseDto {
+  SignInResponseEntity toEntity() =>
+      SignInResponseEntity(accessToken: access, refreshToken: refresh);
 }
 
 extension SignUpRequestEntityMapper on SignUpRequestEntity {
