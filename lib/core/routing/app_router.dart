@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mkanak/core/di/injection.dart';
 import 'package:mkanak/core/routing/routes.dart';
+import 'package:mkanak/features/auth/logic/sign_in/cubit/sign_in_cubit.dart';
 import 'package:mkanak/features/auth/logic/sign_up/sign_up_cubit.dart';
 import 'package:mkanak/features/filter/presentation/screens/filter_screen.dart';
 import 'package:mkanak/features/home/presentation/screens/home_screen.dart';
@@ -19,9 +20,14 @@ class AppRouter {
       case Routes.homeScreen:
         return MaterialPageRoute(builder: (context) => HomeScreen());
       case Routes.filterScreen:
-        return MaterialPageRoute(builder: (context) => FilterScreen());  
+        return MaterialPageRoute(builder: (context) => FilterScreen());
       case Routes.signInScreen:
-        return MaterialPageRoute(builder: (context) => const SignInScreen());
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider(
+            create: (_) => getIt<SignInCubit>(),
+            child: const SignInScreen(),
+          ),
+        );
       case Routes.signUpScreen:
         return MaterialPageRoute(
           builder: (context) => BlocProvider(
@@ -30,9 +36,13 @@ class AppRouter {
           ),
         );
       case Routes.forgetPasswordScreen:
-        return MaterialPageRoute(builder: (context) => const ForgetPasswordScreen());
+        return MaterialPageRoute(
+          builder: (context) => const ForgetPasswordScreen(),
+        );
       case Routes.createNewPasswordScreen:
-        return MaterialPageRoute(builder: (context) => const CreateNewPasswordScreen());
+        return MaterialPageRoute(
+          builder: (context) => const CreateNewPasswordScreen(),
+        );
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(

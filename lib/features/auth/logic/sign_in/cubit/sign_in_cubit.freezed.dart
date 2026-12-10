@@ -341,13 +341,13 @@ $ErrorCopyWith<T, Error<T>> get copyWith => _$ErrorCopyWithImpl<T, Error<T>>(thi
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is Error<T>&&const DeepCollectionEquality().equals(other.failure, failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is Error<T>&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(failure));
+    return Object.hash(runtimeType,failure);
 }
 
 @override
@@ -380,9 +380,9 @@ class _$ErrorCopyWithImpl<T,$Res>
 
 /// Create a copy of SignInState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
   return _then(Error<T>(
-freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure,
   ));
 }
