@@ -10,6 +10,8 @@ import 'package:mkanak/features/auth/presentation/screens/forget_password_screen
 import 'package:mkanak/features/auth/presentation/screens/sign_in_screen.dart';
 import 'package:mkanak/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:mkanak/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:mkanak/features/verification/logic/verification/verification_cubit.dart';
+import 'package:mkanak/features/verification/presentation/screens/verification_screen.dart';
 
 class AppRouter {
   Route generateRoute(RouteSettings settings) {
@@ -33,6 +35,15 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => const ForgetPasswordScreen());
       case Routes.createNewPasswordScreen:
         return MaterialPageRoute(builder: (context) => const CreateNewPasswordScreen());
+
+      case Routes.verificationScreen:
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider(
+            create: (_) => getIt<VerificationCubit>()..startTimer(),
+            child: VerificationScreen(email: settings.arguments as String),
+          ),
+        );
+      
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(

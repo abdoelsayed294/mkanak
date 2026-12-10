@@ -45,6 +45,9 @@ dependencies:
   bloc: ^9.2.1
   google_maps_flutter: ^2.19.0
   device_preview_plus: ^2.9.9
+  
+  material_ui: ^1.13.0
+  pin_code_fields: ^10.1.2
 
 dev_dependencies:
   flutter_test:
