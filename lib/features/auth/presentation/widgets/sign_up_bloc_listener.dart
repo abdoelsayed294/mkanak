@@ -26,8 +26,14 @@ class SignUpBlocListener extends StatelessWidget {
               type: DialogType.success,
               title: 'Success',
               message: signUpResponse.message,
-              posAction: () =>
-                  context.pushReplacementNamed(Routes.signInScreen),
+              posAction: () => context.pushReplacementNamed(
+                Routes.verificationScreen,
+                arguments: context
+                    .read<SignUpCubit>()
+                    .emailController
+                    .text
+                    .trim(),
+              ),
             );
           },
           error: (failure) {

@@ -6,6 +6,10 @@ import 'package:mkanak/features/auth/domain/entities/sign_in_request_entity.dart
 import 'package:mkanak/features/auth/domain/entities/sign_in_response_entity.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_up_request_entity.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_up_response_entity.dart';
+import 'package:mkanak/features/verification/data/models/verification_request_dto.dart';
+import 'package:mkanak/features/verification/data/models/verification_response_dto.dart';
+import 'package:mkanak/features/verification/domain/entities/verification_request_entity.dart';
+import 'package:mkanak/features/verification/domain/entities/verification_response_entity.dart';
 
 extension SignUpResponseDtoMapper on SignUpResponseDto {
   SignUpResponseEntity toEntity() =>
@@ -36,3 +40,17 @@ extension SignInRequestEntityMapper on SignInRequestEntity {
   SignInRequestDto toDto() =>
       SignInRequestDto(email: email, password: password);
 }
+
+extension VerificationResponseDtoMapper on VerificationResponseDto {
+  VerificationResponseEntity toEntity() => VerificationResponseEntity(
+    message: message
+    );
+}
+
+extension VerificationRequestEntityMapper on VerificationRequestEntity {
+  VerificationRequestDto toDto() => VerificationRequestDto(
+    email: email,
+    code: code,
+  );
+}
+

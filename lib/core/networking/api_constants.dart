@@ -6,6 +6,7 @@ class ApiConstants {
   // Endpoints
   static const String register = 'api/register/';
   static const String login = 'api/login/';
+  static const String verify = 'api/verify-email/';
 }
 
 class ApiErrors {

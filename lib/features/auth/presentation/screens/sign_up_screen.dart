@@ -61,6 +61,7 @@ class SignUpScreen extends StatelessWidget {
   void validateThenDoSignup(BuildContext context) {
     final cubit = context.read<SignUpCubit>();
     if (cubit.formKey.currentState!.validate()) {
+      
       cubit.signUp(
         SignUpRequestEntity(
           username: cubit.nameController.text.trim(),

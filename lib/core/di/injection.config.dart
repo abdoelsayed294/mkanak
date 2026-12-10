@@ -39,6 +39,18 @@ import 'package:mkanak/features/auth/domain/usecases/sign_up_use_case.dart'
 import 'package:mkanak/features/auth/logic/sign_in/cubit/sign_in_cubit.dart'
     as _i591;
 import 'package:mkanak/features/auth/logic/sign_up/sign_up_cubit.dart' as _i484;
+import 'package:mkanak/features/verification/data/data_source/remote/verification_remote_data_source.dart'
+    as _i1045;
+import 'package:mkanak/features/verification/data/data_source/remote/verification_remote_data_source_impl.dart'
+    as _i422;
+import 'package:mkanak/features/verification/data/repo/verification_repo_impl.dart'
+    as _i958;
+import 'package:mkanak/features/verification/domain/repo/verification_repo.dart'
+    as _i998;
+import 'package:mkanak/features/verification/domain/use_cases/verification_use_case.dart'
+    as _i258;
+import 'package:mkanak/features/verification/logic/verification/verification_cubit.dart'
+    as _i833;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -59,6 +71,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i210.ApiService>(
       () => dioModule.apiService(gh<_i361.Dio>()),
+    );
+    gh.factory<_i1045.VerificationRemoteDataSource>(
+      () => _i422.VerificationRemoteDataSourceImpl(gh<_i210.ApiService>()),
+    );
+    gh.factory<_i998.VerificationRepo>(
+      () =>
+          _i958.VerificationRepoImpl(gh<_i1045.VerificationRemoteDataSource>()),
     );
     gh.factory<_i1060.SignInRemoteDataSource>(
       () =>
@@ -82,8 +101,14 @@ extension GetItInjectableX on _i174.GetIt {
         authLocalDataSource: gh<_i483.AuthLocalDataSource>(),
       ),
     );
+    gh.factory<_i258.VerificationUseCase>(
+      () => _i258.VerificationUseCase(gh<_i998.VerificationRepo>()),
+    );
     gh.factory<_i149.SignUpRepo>(
       () => _i990.SignUpRepoImpl(gh<_i452.SignUpRemoteDataSource>()),
+    );
+    gh.factory<_i833.VerificationCubit>(
+      () => _i833.VerificationCubit(gh<_i258.VerificationUseCase>()),
     );
     gh.factory<_i536.SignUpUseCase>(
       () => _i536.SignUpUseCase(gh<_i149.SignUpRepo>()),
