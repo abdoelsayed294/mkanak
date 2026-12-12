@@ -5,9 +5,10 @@ import 'package:mkanak/core/routing/routes.dart';
 import 'package:mkanak/features/auth/logic/sign_in/cubit/sign_in_cubit.dart';
 import 'package:mkanak/features/auth/logic/sign_up/sign_up_cubit.dart';
 import 'package:mkanak/features/filter/presentation/screens/filter_screen.dart';
+import 'package:mkanak/features/forget_password/logic/forget_password/forget_password_cubit.dart';
 import 'package:mkanak/features/home/presentation/screens/home_screen.dart';
-import 'package:mkanak/features/auth/presentation/screens/create_new_password_screen.dart';
-import 'package:mkanak/features/auth/presentation/screens/forget_password_screen.dart';
+import 'package:mkanak/features/forget_password/presentation/screens/create_new_password_screen.dart';
+import 'package:mkanak/features/forget_password/presentation/screens/forget_password_screen.dart';
 import 'package:mkanak/features/auth/presentation/screens/sign_in_screen.dart';
 import 'package:mkanak/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:mkanak/features/onboarding/presentation/screens/onboarding_screen.dart';
@@ -40,7 +41,10 @@ class AppRouter {
         );
       case Routes.forgetPasswordScreen:
         return MaterialPageRoute(
-          builder: (context) => const ForgetPasswordScreen(),
+          builder: (context) => BlocProvider(
+            create: (context) => getIt<ForgetPasswordCubit>(),
+            child: const ForgetPasswordScreen(),
+          ),
         );
       case Routes.createNewPasswordScreen:
         return MaterialPageRoute(

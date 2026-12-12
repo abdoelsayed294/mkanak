@@ -8,6 +8,7 @@ class ApiConstants {
   static const String login = 'api/login/';
   static const String verify = 'api/verify-email/';
   static const String resendOtp = 'api/resend_otp/';
+  static const String forgetPassword = 'api/forgot_password/';
 }
 
 class ApiErrors {

@@ -39,6 +39,18 @@ import 'package:mkanak/features/auth/domain/usecases/sign_up_use_case.dart'
 import 'package:mkanak/features/auth/logic/sign_in/cubit/sign_in_cubit.dart'
     as _i591;
 import 'package:mkanak/features/auth/logic/sign_up/sign_up_cubit.dart' as _i484;
+import 'package:mkanak/features/forget_password/data/data_source/remote/forget_password_remote_data_source.dart'
+    as _i1004;
+import 'package:mkanak/features/forget_password/data/data_source/remote/forget_password_remote_data_source_impl.dart'
+    as _i619;
+import 'package:mkanak/features/forget_password/data/repo/forget_password_repo_impl.dart'
+    as _i466;
+import 'package:mkanak/features/forget_password/domain/repo/forget_password_repo.dart'
+    as _i436;
+import 'package:mkanak/features/forget_password/domain/use_cases/forget_password_use_case.dart'
+    as _i363;
+import 'package:mkanak/features/forget_password/logic/forget_password/forget_password_cubit.dart'
+    as _i947;
 import 'package:mkanak/features/verification/data/data_source/remote/verification_remote_data_source.dart'
     as _i1045;
 import 'package:mkanak/features/verification/data/data_source/remote/verification_remote_data_source_impl.dart'
@@ -87,6 +99,11 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i416.SignInRemoteDataSourceImpl(apiService: gh<_i210.ApiService>()),
     );
+    gh.factory<_i1004.ForgetPasswordRemoteDataSource>(
+      () => _i619.ForgetPasswordRemoteDataSourceImpl(
+        apiService: gh<_i210.ApiService>(),
+      ),
+    );
     gh.factory<_i452.SignUpRemoteDataSource>(
       () => _i652.SignUpRemoteDataSourceImpl(gh<_i210.ApiService>()),
     );
@@ -94,6 +111,11 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i27.SignInRepoImpl(
         signInRemoteDataSource: gh<_i1060.SignInRemoteDataSource>(),
         authLocalDataSource: gh<_i483.AuthLocalDataSource>(),
+      ),
+    );
+    gh.factory<_i436.ForgetPasswordRepo>(
+      () => _i466.ForgetPasswordRepoImpl(
+        remoteDataSource: gh<_i1004.ForgetPasswordRemoteDataSource>(),
       ),
     );
     gh.factory<_i1016.SignInUseCase>(
@@ -114,6 +136,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i149.SignUpRepo>(
       () => _i990.SignUpRepoImpl(gh<_i452.SignUpRemoteDataSource>()),
     );
+    gh.factory<_i363.ForgetPasswordUseCase>(
+      () => _i363.ForgetPasswordUseCase(
+        forgetPasswordRepo: gh<_i436.ForgetPasswordRepo>(),
+      ),
+    );
     gh.factory<_i992.ResendOtpCubit>(
       () => _i992.ResendOtpCubit(gh<_i885.ResendOtpUseCase>()),
     );
@@ -125,6 +152,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i484.SignUpCubit>(
       () => _i484.SignUpCubit(gh<_i536.SignUpUseCase>()),
+    );
+    gh.factory<_i947.ForgetPasswordCubit>(
+      () => _i947.ForgetPasswordCubit(gh<_i363.ForgetPasswordUseCase>()),
     );
     return this;
   }
