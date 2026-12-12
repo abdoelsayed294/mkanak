@@ -10,9 +10,6 @@ void main() {
   configureDependencies();
   runApp(
     // 👈 لازم تحط DevicePreview جوه runApp
-    DevicePreview(
-      enabled: !kReleaseMode,
-      builder: (context) => MkanakApp(appRouter: AppRouter()),
-    ),
+    MkanakApp(appRouter: AppRouter()),
   );
 }

@@ -29,7 +29,7 @@ class MkanakApp extends StatelessWidget {
         locale: DevicePreview.locale(context),
         builder: DevicePreview.appBuilder,
         onGenerateRoute: appRouter.generateRoute,
-        initialRoute: Routes.signInScreen,
+        initialRoute: Routes.onboardingScreen,
       ),
     );
   }
