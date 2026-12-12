@@ -6,6 +6,10 @@ import 'package:mkanak/features/auth/domain/entities/sign_in_request_entity.dart
 import 'package:mkanak/features/auth/domain/entities/sign_in_response_entity.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_up_request_entity.dart';
 import 'package:mkanak/features/auth/domain/entities/sign_up_response_entity.dart';
+import 'package:mkanak/features/forget_password/data/models/forget_password_request_dto.dart';
+import 'package:mkanak/features/forget_password/data/models/forget_password_response_dto.dart';
+import 'package:mkanak/features/forget_password/domain/entities/forget_password_request_entity.dart';
+import 'package:mkanak/features/forget_password/domain/entities/forget_password_response_entity.dart';
 import 'package:mkanak/features/verification/data/models/resend_otp_request_dto.dart';
 import 'package:mkanak/features/verification/data/models/resend_otp_response_dto.dart';
 import 'package:mkanak/features/verification/data/models/verification_request_dto.dart';
@@ -46,27 +50,29 @@ extension SignInRequestEntityMapper on SignInRequestEntity {
 }
 
 extension VerificationResponseDtoMapper on VerificationResponseDto {
-  VerificationResponseEntity toEntity() => VerificationResponseEntity(
-    message: message
-    );
+  VerificationResponseEntity toEntity() =>
+      VerificationResponseEntity(message: message);
 }
 
 extension VerificationRequestEntityMapper on VerificationRequestEntity {
-  VerificationRequestDto toDto() => VerificationRequestDto(
-    email: email,
-    code: code,
-  );
+  VerificationRequestDto toDto() =>
+      VerificationRequestDto(email: email, code: code);
 }
 
 extension ResendOtpRequestEntityMapper on ResendOtpRequestEntity {
-  ResendOtpRequestDto toDto() => ResendOtpRequestDto(
-    email: email,
-  );
+  ResendOtpRequestDto toDto() => ResendOtpRequestDto(email: email);
 }
 
 extension ResendOtpResponseDtoMapper on ResendOtpResponseDto {
-  ResendOtpResponseEntity toEntity() => ResendOtpResponseEntity(
-    message: message
-    );
+  ResendOtpResponseEntity toEntity() =>
+      ResendOtpResponseEntity(message: message);
 }
 
+extension ForgetPasswordRequestEntityMapper on ForgetPasswordRequestEntity {
+  ForgetPasswordRequestDto toDto() => ForgetPasswordRequestDto(email: email);
+}
+
+extension ForgetPasswordResponseDtoMapper on ForgetPasswordResponseDto {
+  ForgetPasswordResponseEntity toEntity() =>
+      ForgetPasswordResponseEntity(message: message);
+}

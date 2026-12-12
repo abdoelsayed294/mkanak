@@ -1,17 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mkanak/core/helpers/spacing.dart';
 import 'package:mkanak/core/helpers/validators.dart';
 import 'package:mkanak/core/theming/app_style.dart';
 import 'package:mkanak/core/widgets/custom_elevated_button.dart';
 import 'package:mkanak/core/widgets/custom_text_form_field.dart';
+import 'package:mkanak/features/forget_password/domain/entities/forget_password_request_entity.dart';
+import 'package:mkanak/features/forget_password/logic/forget_password/forget_password_cubit.dart';
+import 'package:mkanak/features/forget_password/presentation/widgets/forget_password_bloc_listener.dart';
 
 class ForgetPasswordScreen extends StatelessWidget {
-  const ForgetPasswordScreen({super.key});
+ const ForgetPasswordScreen({super.key});
+
+  
 
   @override
   Widget build(BuildContext context) {
-    final emailController = TextEditingController();
+    final cubit = context.read<ForgetPasswordCubit>();
+    
     return Scaffold(
       appBar: AppBar(
         title: Padding(
@@ -50,15 +57,22 @@ class ForgetPasswordScreen extends StatelessWidget {
 
                 Text('Email', style: TextStyles.font14BlackSemiBold(context)),
                 verticalSpace(8.h),
-                CustomTextFormField(
-                  hintText: 'Email address or phone number',
-                  controller: emailController,
-                  validator: (value) {
-                    return AppValidators.validateEmail(value);
-                  },
+                Form(
+                  key: cubit.formKey,
+                  child: CustomTextFormField(
+                    hintText: 'Email address or phone number',
+                    controller: cubit.emailController,
+                    validator: (value) {
+                      return AppValidators.validateEmail(value);
+                    },
+                  ),
                 ),
                 verticalSpace(24.h),
-                CustomElevatedButton(text: 'Confirm', onPressed: () {}),
+                CustomElevatedButton(text: 'Confirm', onPressed: () {
+                  validateThenDoConfirm(context);
+                }),
+
+                ForgetPasswordBlocListener()
               ],
             ),
           ),
@@ -66,4 +80,16 @@ class ForgetPasswordScreen extends StatelessWidget {
       ),
     );
   }
+
+  void validateThenDoConfirm(BuildContext context) {
+    final cubit = context.read<ForgetPasswordCubit>();
+    if (cubit.formKey.currentState!.validate()) {
+      cubit.forgetPassword(
+        ForgetPasswordRequestEntity(
+          email: cubit.emailController.text.trim(),
+        ),
+      );
+    }
+  }
+
 }
