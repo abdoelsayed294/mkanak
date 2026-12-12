@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mkanak/core/helpers/extentions.dart';
+import 'package:mkanak/core/routing/routes.dart';
 import 'package:mkanak/core/theming/app_color.dart';
 import 'package:mkanak/features/onboarding/presentation/screens/onboarding1_screen.dart';
 import 'package:mkanak/features/onboarding/presentation/screens/onboarding2_screen.dart';
@@ -23,8 +25,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _onGetStarted() {
-    //Navigate to Login Screen.
+    context.pushReplacementNamed(Routes.signInScreen);
   }
+
   void _onBack() {
     pageController.previousPage(
       duration: const Duration(milliseconds: 300),
