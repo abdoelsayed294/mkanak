@@ -7,7 +7,6 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   configureDependencies();
   runApp(
-    // 👈 لازم تحط DevicePreview جوه runApp
     MkanakApp(appRouter: AppRouter()),
   );
 }
