@@ -1,11 +1,14 @@
 class ApiConstants {
   ApiConstants._();
 
-  
-  static const String baseUrl = '';
+  static const String baseUrl = String.fromEnvironment('BASE_URL');
 
   // Endpoints
-  // static const String login = 'api/v1/auth/login';
+  static const String register = 'api/register/';
+  static const String login = 'api/login/';
+  static const String verify = 'api/verify-email/';
+  static const String resendOtp = 'api/resend_otp/';
+  static const String forgetPassword = 'api/forgot_password/';
 }
 
 class ApiErrors {

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mkanak/core/helpers/spacing.dart';
 import 'package:mkanak/core/helpers/validators.dart';
 import 'package:mkanak/core/theming/app_style.dart';
 import 'package:mkanak/core/widgets/custom_text_form_field.dart';
+import 'package:mkanak/features/auth/logic/sign_up/sign_up_cubit.dart';
 import 'package:mkanak/features/auth/presentation/widgets/accept_terms_checkbox.dart';
 
 class NameEmailAndPassword extends StatelessWidget {
@@ -11,13 +13,10 @@ class NameEmailAndPassword extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nameController = TextEditingController();
-    final passwordController = TextEditingController();
-    final emailController = TextEditingController();
-    final formKey = GlobalKey<FormState>();
+    final cubit = context.read<SignUpCubit>();
 
     return Form(
-      key: formKey,
+      key: cubit.formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -25,7 +24,7 @@ class NameEmailAndPassword extends StatelessWidget {
           verticalSpace(8.h),
           CustomTextFormField(
             hintText: 'Enter your name',
-            controller: nameController,
+            controller: cubit.nameController,
             validator: (value) {
               return AppValidators.validateFullName(value);
             },
@@ -35,7 +34,7 @@ class NameEmailAndPassword extends StatelessWidget {
           verticalSpace(8.h),
           CustomTextFormField(
             hintText: 'Enter your email',
-            controller: emailController,
+            controller: cubit.emailController,
             validator: (value) {
               return AppValidators.validateEmail(value);
             },
@@ -46,7 +45,7 @@ class NameEmailAndPassword extends StatelessWidget {
           CustomTextFormField(
             hintText: 'Enter your password',
             isPassword: true,
-            controller: passwordController,
+            controller: cubit.passwordController,
             validator: (value) {
               return AppValidators.validatePassword(value);
             },
@@ -63,12 +62,14 @@ class NameEmailAndPassword extends StatelessWidget {
             validator: (value) {
               return AppValidators.validateConfirmPassword(
                 value,
-                passwordController.text,
+                cubit.passwordController.text,
               );
             },
           ),
-          verticalSpace(8.h),
-          AcceptTermsCheckbox(),
+
+          verticalSpace(16.h),
+          AcceptTermsCheckbox(validator: AppValidators.validateTerms),
+          
         ],
       ),
     );

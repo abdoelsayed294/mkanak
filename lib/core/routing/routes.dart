@@ -9,5 +9,5 @@ class Routes {
   static const String forgetPasswordScreen = '/forgetPasswordScreen';
   static const String createNewPasswordScreen = '/createNewPasswordScreen';
   static const String filterScreen = '/filterScreen';
-  static const String cartScreen = '/cartScreen';
+  static const String verificationScreen = '/verificationScreen';
 }
