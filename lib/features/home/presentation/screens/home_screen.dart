@@ -4,27 +4,20 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mkanak/core/models/service_category_model.dart';
 import 'package:mkanak/core/routing/routes.dart';
 import 'package:mkanak/features/home/presentation/cubit/map_cubit.dart';
+import 'package:mkanak/features/home/presentation/cubit/map_state.dart';
 import 'package:mkanak/features/home/presentation/widgets/category_item.dart';
 import 'package:mkanak/features/home/presentation/widgets/custom_drawer.dart';
 import 'package:mkanak/features/home/presentation/widgets/map.dart';
 import 'package:mkanak/features/home/presentation/widgets/search.dart';
 import 'package:mkanak/gen/assets.gen.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  final List<ServiceCategoryModel> categories =
-      ServiceCategoryModel.dailyServices;
-
-  int currentIndex = 0;
-
-  @override
   Widget build(BuildContext context) {
+    const categories = ServiceCategoryModel.dailyServices;
+
     return BlocProvider(
       create: (context) => MapCubit()..getLocation(),
       child: Scaffold(
@@ -42,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         drawer: CustomDrawer(),
         body: Column(
-          spacing: 16.h,
+          spacing: 10.h,
           children: [
             Padding(
               padding: EdgeInsetsDirectional.all(16.r),
@@ -53,22 +46,28 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             SizedBox(
               height: 35.h,
-              child: ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                scrollDirection: Axis.horizontal,
-                itemCount: categories.length,
-                separatorBuilder: (context, index) => SizedBox(width: 8.w),
-                itemBuilder: (context, index) => GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      currentIndex = index;
-                    });
-                  },
-                  child: CategoryItem(
-                    isSelected: currentIndex == index,
-                    serviceCategoryModel: categories[index],
-                  ),
-                ),
+              child: BlocSelector<MapCubit, MapState, String>(
+                selector: (state) => state.selectedCategoryId,
+                builder: (context, selectedCategoryId) {
+                  return ListView.separated(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: categories.length,
+                    separatorBuilder: (context, index) => SizedBox(width: 8.w),
+                    itemBuilder: (context, index) {
+                      final category = categories[index];
+                      return GestureDetector(
+                        onTap: () => context.read<MapCubit>().selectCategory(
+                          category.id,
+                        ),
+                        child: CategoryItem(
+                          isSelected: selectedCategoryId == category.id,
+                          serviceCategoryModel: category,
+                        ),
+                      );
+                    },
+                  );
+                },
               ),
             ),
             const Expanded(child: MapWidget()),
