@@ -12,6 +12,7 @@ import 'package:mkanak/features/forget_password/presentation/screens/forget_pass
 import 'package:mkanak/features/auth/presentation/screens/sign_in_screen.dart';
 import 'package:mkanak/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:mkanak/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:mkanak/features/store/presentation/screens/store_screen.dart';
 import 'package:mkanak/features/verification/logic/resend_otp/resend_otp_cubit.dart';
 import 'package:mkanak/features/verification/logic/verification/verification_cubit.dart';
 import 'package:mkanak/features/verification/presentation/screens/verification_screen.dart';
@@ -25,6 +26,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => HomeScreen());
       case Routes.filterScreen:
         return MaterialPageRoute(builder: (context) => FilterScreen());
+      case Routes.storeScreen:
+        return MaterialPageRoute(builder: (context) => StoreScreen());
       case Routes.signInScreen:
         return MaterialPageRoute(
           builder: (context) => BlocProvider(

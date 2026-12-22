@@ -10,4 +10,5 @@ class Routes {
   static const String createNewPasswordScreen = '/createNewPasswordScreen';
   static const String filterScreen = '/filterScreen';
   static const String verificationScreen = '/verificationScreen';
+  static const String storeScreen = '/store';
 }

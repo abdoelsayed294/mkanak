@@ -3,11 +3,19 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
+import 'package:mkanak/features/home/data/models/map_place_model.dart';
 
 import 'map_state.dart';
 
 class MapCubit extends Cubit<MapState> {
-  MapCubit() : super(const MapState());
+  MapCubit()
+    : super(
+        MapState(
+          places: MapPlaceModel.dummyPlacesAround(
+            const LatLng(30.0609, 31.2197),
+          ),
+        ),
+      );
 
   final Location _location = Location();
 
@@ -58,11 +66,12 @@ class MapCubit extends Cubit<MapState> {
       final latitude = locationData.latitude;
       final longitude = locationData.longitude;
 
+      final userLatLng = LatLng(latitude, longitude);
 
       // 5. Create New Camera Position
       final newCameraPosition = CameraPosition(
-        target: LatLng(latitude, longitude),
-        zoom: 14.4746,
+        target: userLatLng,
+        zoom: 14.8,
       );
 
       // 6. Update State
@@ -71,7 +80,8 @@ class MapCubit extends Cubit<MapState> {
           status: MapStatus.success,
           locationMessage: 'You are in $latitude, $longitude',
           cameraPosition: newCameraPosition,
-          currentLocation: LatLng(latitude!, longitude!),
+          currentLocation: userLatLng,
+          places: MapPlaceModel.dummyPlacesAround(userLatLng),
         ),
       );
 
@@ -140,6 +150,29 @@ class MapCubit extends Cubit<MapState> {
     }
 
     return serviceEnabled;
+  }
+
+  void selectCategory(String categoryId) {
+    final shouldClearSelection =
+        state.selectedPlace != null &&
+        categoryId != 'all' &&
+        state.selectedPlace!.categoryId != categoryId;
+
+    emit(
+      state.copyWith(
+        selectedCategoryId: categoryId,
+        clearSelectedPlace: shouldClearSelection,
+      ),
+    );
+  }
+
+  void selectPlace(MapPlaceModel? place) {
+    emit(
+      state.copyWith(
+        selectedPlace: place,
+        clearSelectedPlace: place == null,
+      ),
+    );
   }
 
   // Called when Google Map is created
